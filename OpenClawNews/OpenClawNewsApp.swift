@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct OpenClawNewsApp: App {
@@ -6,5 +7,6 @@ struct OpenClawNewsApp: App {
         WindowGroup {
             RootTabView()
         }
+        .modelContainer(for: Article.self)
     }
 }
