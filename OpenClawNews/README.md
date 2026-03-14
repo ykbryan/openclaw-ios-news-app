@@ -1,24 +1,18 @@
 # OpenClawNews
 
-SwiftUI MVP scaffold for an iOS news app with:
+A SwiftUI + SwiftData MVP for an iOS news app.
 
-- A shared `Article` data model
-- A mocked Top Stories feed via a service abstraction
-- A reusable Article Detail screen
-- SwiftData-backed local persistence for the Saved tab
-- A starter Categories tab
+## Included MVP features
 
-## Current MVP flow
+- `Article` SwiftData model
+- Persistent local storage with SwiftData
+- Top Stories feed backed by a mocked API/service
+- Article detail screen with save/remove actions
+- Saved Articles tab powered by persisted data
+- Categories tab grouped from the stored article feed
 
-1. Browse mocked stories in **Top Stories**
-2. Save any story from the row swipe action or detail screen
-3. Re-open it later from the **Saved** tab with SwiftData persistence
+## Run locally
 
-## Next steps
-
-- Replace `MockTopStoriesService` with a real API client
-- Add category-specific feeds
-- Support remote images and article source branding
-- Add search and offline refresh behavior
-
-Open `OpenClawNews.xcodeproj` in Xcode to continue.
+1. Open `OpenClawNews.xcodeproj` in Xcode.
+2. Build and run on an iOS 17+ simulator.
+3. The mock feed loads automatically on first launch.

@@ -1,19 +1,35 @@
 import SwiftUI
+import SwiftData
 
 struct CategoriesView: View {
-    private let categories = ["Technology", "Business", "World", "AI", "Startups"]
+    @Query(sort: [SortDescriptor(\Article.category), SortDescriptor(\Article.publishedAt, order: .reverse)]) private var articles: [Article]
+
+    private var groupedArticles: [(key: String, value: [Article])] {
+        Dictionary(grouping: articles, by: { $0.category })
+            .sorted { $0.key < $1.key }
+    }
 
     var body: some View {
         NavigationStack {
-            List(categories, id: \.self) { category in
-                VStack(alignment: .leading, spacing: 6) {
-                    Label(category, systemImage: "tag")
-                        .font(.headline)
-                    Text("Ready for a filtered feed once the live API layer is connected.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+            Group {
+                if groupedArticles.isEmpty {
+                    ContentUnavailableView("No Categories Yet", systemImage: "square.grid.2x2", description: Text("Load the mock feed from Top Stories to browse categories."))
+                } else {
+                    List {
+                        ForEach(groupedArticles, id: \.key) { category, items in
+                            Section(category) {
+                                ForEach(items) { article in
+                                    NavigationLink {
+                                        ArticleDetailView(article: article)
+                                    } label: {
+                                        ArticleRowView(article: article)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .listStyle(.insetGrouped)
                 }
-                .padding(.vertical, 4)
             }
             .navigationTitle("Categories")
         }
@@ -22,4 +38,5 @@ struct CategoriesView: View {
 
 #Preview {
     CategoriesView()
+        .modelContainer(for: Article.self, inMemory: true)
 }
